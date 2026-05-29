@@ -1,0 +1,11 @@
+| Seed | Player                 | W | L | Points |
+| ---- | ---------------------- | - | - | ------ |
+| 1    | A (Elite Breaker)      | 6 | 1 | 60     |
+| 2    | B (Steady Control)     | 6 | 1 | 60     |
+| 3    | C (Finisher)           | 5 | 2 | 50     |
+| 4    | D (Tactical Player)    | 5 | 2 | 50     |
+| 5    | E (High Runout)        | 4 | 3 | 40     |
+| 6    | F (Consistent Grinder) | 4 | 3 | 40     |
+| 7    | G (Upset Specialist)   | 4 | 3 | 40     |
+| 8    | H (Balanced Player)    | 3 | 4 | 30     |
+

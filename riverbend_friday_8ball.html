@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friday Night 8 Ball Tournament</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, select, button {
+      border: none;
+      outline: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+    input, select {
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid #374151;
+    }
+
+    button {
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button.secondary {
+      background: #374151;
+    }
+
+    button.danger {
+      background: #dc2626;
+    }
+
+    button.success {
+      background: #059669;
+    }
+
+    .player-list, .ranking-list, .rivalry-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .player-item, .ranking-item, .rivalry-item {
+      background: #0b1220;
+      border: 1px solid #22304a;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .player-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-left: 8px;
+    }
+
+    .main-section {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .stats-table th,
+    .stats-table td {
+      border-bottom: 1px solid #22304a;
+      padding: 10px 8px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .stats-table th {
+      color: #93c5fd;
+    }
+
+    .bracket-rounds {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .round {
+      min-width: 280px;
+      background: #0b1220;
+      border: 1px solid #22304a;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .round h3 {
+      color: #93c5fd;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .match {
+      background: #111827;
+      border: 1px solid #263449;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .match-title {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .competitor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #1f2d43;
+      border-radius: 10px;
+      padding: 8px;
+      margin-top: 6px;
+    }
+
+    .winner {
+      border-color: #10b981;
+      background: rgba(16,185,129,.12);
+    }
+
+    .champion-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16,185,129,.15);
+      border: 1px solid #10b981;
+      color: #d1fae5;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 1000px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>8 Ball Tournament Riverbend</h1>
+    <div class="grid">
+      <aside class="panel">
+        <h2>Players</h2>
+        <div class="row">
+          <input id="playerName" type="text" placeholder="Enter player name" />
+          <button id="addPlayerBtn">Add Player</button>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+          <button id="resetAllBtn" class="danger">Reset All Data</button>
+        </div>
+
+        <div id="playerList" class="player-list"></div>
+      </aside>
+
+      <main class="main-section">
+        <section class="panel">
+          <div class="section-title">
+            <h2>Create Tournament</h2>
+          </div>
+
+          <div class="row">
+            <select id="tournamentType">
+              <option value="single">Single Elimination</option>
+              <option value="double">Double Elimination</option>
+            </select>
+            <button id="startTournamentBtn" class="success">Generate Bracket</button>
+            <button id="clearTournamentBtn" class="secondary">Clear Current Tournament</button>
+          </div>
+
+          <p class="muted" style="margin-top: 10px;">
+            Ranking is based on wins, win rate, and tournament wins. Brackets are seeded from highest-ranked players.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Current Tournament</h2>
+          <div id="tournamentView" class="muted">No active tournament yet.</div>
+        </section>
+
+        <section class="panel">
+          <h2>Player Rankings</h2>
+          <div id="rankingList" class="ranking-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Stats</h2>
+          <div id="statsView"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Top Rivalries</h2>
+          <div id="rivalryList" class="rivalry-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "tournament-manager-v1";
+
+    let state = loadState();
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+
+      return {
+        players: [],
+        matchHistory: [],
+        currentTournament: null
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function uid(prefix = "id") {
+      return prefix + "_" + Math.random().toString(36).slice(2, 9);
+    }
+
+    function getPlayerById(id) {
+      return state.players.find(p => p.id === id);
+    }
+
+    function playerDisplayName(id) {
+      const p = getPlayerById(id);
+      return p ? p.name : "BYE";
+    }
+
+    function createPlayer(name) {
+      return {
+        id: uid("player"),
+        name,
+        stats: {
+          wins: 0,
+          losses: 0,
+          matchesPlayed: 0,
+          tournamentWins: 0
+        }
+      };
+    }
+
+    function getPlayerScore(player) {
+      const s = player.stats;
+      const winRate = s.matchesPlayed ? s.wins / s.matchesPlayed : 0;
+      return (s.wins * 3) + (s.tournamentWins * 12) + (winRate * 20);
+    }
+
+    function sortedPlayersByRanking() {
+      return [...state.players].sort((a, b) => getPlayerScore(b) - getPlayerScore(a));
+    }
+
+    function addPlayer() {
+      const input = document.getElementById("playerName");
+      const name = input.value.trim();
+      if (!name) return;
+
+      const exists = state.players.some(p => p.name.toLowerCase() === name.toLowerCase());
+      if (exists) {
+        alert("Player already exists.");
+        return;
+      }
+
+      state.players.push(createPlayer(name));
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function removePlayer(id) {
+      if (!confirm("Remove this player?")) return;
+
+      state.players = state.players.filter(p => p.id !== id);
+
+      if (state.currentTournament) {
+        const used = JSON.stringify(state.currentTournament).includes(id);
+        if (used) {
+          state.currentTournament = null;
+        }
+      }
+
+      saveState();
+      render();
+    }
+
+    function resetAll() {
+      if (!confirm("This will delete players, stats, history, and the current tournament.")) return;
+      state = {
+        players: [],
+        matchHistory: [],
+        currentTournament: null
+      };
+      saveState();
+      render();
+    }
+
+    function recordMatchResult(winnerId, loserId, meta = {}) {
+      if (!winnerId || !loserId) return;
+
+      const winner = getPlayerById(winnerId);
+      const loser = getPlayerById(loserId);
+      if (!winner || !loser) return;
+
+      winner.stats.wins += 1;
+      winner.stats.matchesPlayed += 1;
+
+      loser.stats.losses += 1;
+      loser.stats.matchesPlayed += 1;
+
+      state.matchHistory.push({
+        id: uid("match"),
+        winnerId,
+        loserId,
+        tournamentType: meta.tournamentType || "unknown",
+        round: meta.round || "",
+        stage: meta.stage || "",
+        timestamp: Date.now()
+      });
+    }
+
+    function getRivalries() {
+      const map = {};
+
+      for (const m of state.matchHistory) {
+        const pair = [m.winnerId, m.loserId].sort().join("|");
+        if (!map[pair]) {
+          map[pair] = {
+            pair,
+            a: [m.winnerId, m.loserId].sort()[0],
+            b: [m.winnerId, m.loserId].sort()[1],
+            total: 0,
+            wins: {}
+          };
+        }
+        map[pair].total += 1;
+        map[pair].wins[m.winnerId] = (map[pair].wins[m.winnerId] || 0) + 1;
+      }
+
+      return Object.values(map)
+        .filter(r => r.total >= 2)
+        .sort((a, b) => b.total - a.total);
+    }
+
+    function seedPlayers(ids) {
+      const ranked = ids
+        .map(id => getPlayerById(id))
+        .filter(Boolean)
+        .sort((a, b) => getPlayerScore(b) - getPlayerScore(a));
+
+      return ranked.map(p => p.id);
+    }
+
+    function nextPowerOfTwo(n) {
+      let p = 1;
+      while (p < n) p *= 2;
+      return p;
+    }
+
+    function pairPlayers(ids, labelPrefix = "Match") {
+      const matches = [];
+      for (let i = 0; i < ids.length; i += 2) {
+        const p1 = ids[i] || null;
+        const p2 = ids[i + 1] || null;
+
+        const match = {
+          id: uid("match"),
+          label: `${labelPrefix} ${Math.floor(i / 2) + 1}`,
+          p1,
+          p2,
+          winnerId: null,
+          loserId: null,
+          complete: false
+        };
+
+        if (p1 && !p2) {
+          match.winnerId = p1;
+          match.complete = true;
+        } else if (!p1 && p2) {
+          match.winnerId = p2;
+          match.complete = true;
+        }
+
+        matches.push(match);
+      }
+      return matches;
+    }
+
+    function createSingleEliminationTournament() {
+      const ids = seedPlayers(state.players.map(p => p.id));
+      if (ids.length < 2) {
+        alert("At least 2 players are required.");
+        return;
+      }
+
+      const size = nextPowerOfTwo(ids.length);
+      const filled = [...ids];
+      while (filled.length < size) filled.push(null);
+
+      const firstRound = {
+        type: "single",
+        name: "Round 1",
+        matches: pairPlayers(filled, "Match")
+      };
+
+      state.currentTournament = {
+        id: uid("tournament"),
+        mode: "single",
+        championId: null,
+        rounds: [firstRound]
+      };
+
+      autoAdvanceSingleIfNeeded();
+      saveState();
+      render();
+    }
+
+    function autoAdvanceSingleIfNeeded() {
+      const t = state.currentTournament;
+      if (!t || t.mode !== "single") return;
+
+      let changed = true;
+
+      while (changed) {
+        changed = false;
+        const lastRound = t.rounds[t.rounds.length - 1];
+
+        const allDone = lastRound.matches.every(m => m.complete);
+        if (!allDone) break;
+
+        if (lastRound.matches.length === 1) {
+          const finalWinner = lastRound.matches[0].winnerId;
+          if (finalWinner && !t.championId) {
+            t.championId = finalWinner;
+            const champ = getPlayerById(finalWinner);
+            if (champ) champ.stats.tournamentWins += 1;
+            changed = false;
+          }
+          break;
+        }
+
+        const winners = lastRound.matches.map(m => m.winnerId).filter(Boolean);
+        const nextRound = {
+          type: "single",
+          name: `Round ${t.rounds.length + 1}`,
+          matches: pairPlayers(winners, "Match")
+        };
+        t.rounds.push(nextRound);
+        changed = true;
+      }
+    }
+
+    function createDoubleEliminationTournament() {
+      const ids = seedPlayers(state.players.map(p => p.id));
+      if (ids.length < 2) {
+        alert("At least 2 players are required.");
+        return;
+      }
+
+      state.currentTournament = {
+        id: uid("tournament"),
+        mode: "double",
+        championId: null,
+        resetFinalPending: false,
+        undefeatedFinalistId: null,
+        challengerId: null,
+        zeroLossPool: [...ids],
+        oneLossPool: [],
+        eliminated: [],
+        rounds: []
+      };
+
+      buildNextDoubleRound();
+      saveState();
+      render();
+    }
+
+    function buildNextDoubleRound() {
+      const t = state.currentTournament;
+      if (!t || t.mode !== "double" || t.championId) return;
+
+      const zero = [...t.zeroLossPool];
+      const one = [...t.oneLossPool];
+
+      if (zero.length === 1 && one.length === 0) {
+        t.championId = zero[0];
+        const champ = getPlayerById(zero[0]);
+        if (champ) champ.stats.tournamentWins += 1;
+        return;
+      }
+
+      if (zero.length === 1 && one.length === 1) {
+        t.undefeatedFinalistId = zero[0];
+        t.challengerId = one[0];
+        t.rounds.push({
+          name: t.resetFinalPending ? "Grand Final Reset" : "Grand Final",
+          stage: "final",
+          winnersMatches: [],
+          losersMatches: [],
+          finalMatches: [{
+            id: uid("match"),
+            label: t.resetFinalPending ? "Reset Final" : "Grand Final",
+            p1: zero[0],
+            p2: one[0],
+            winnerId: null,
+            loserId: null,
+            complete: false
+          }]
+        });
+        return;
+      }
+
+      const round = {
+        name: `DE Round ${t.rounds.length + 1}`,
+        stage: "round",
+        winnersMatches: pairPlayers(zero, "Winners"),
+        losersMatches: pairPlayers(one, "Losers"),
+        finalMatches: []
+      };
+
+      t.rounds.push(round);
+    }
+
+    function startTournament() {
+      if (state.players.length < 2) {
+        alert("Add at least 2 players.");
+        return;
+      }
+
+      const type = document.getElementById("tournamentType").value;
+      if (type === "single") createSingleEliminationTournament();
+      else createDoubleEliminationTournament();
+    }
+
+    function clearTournament() {
+      state.currentTournament = null;
+      saveState();
+      render();
+    }
+
+    function reportSingleWinner(roundIndex, matchId, winnerId) {
+      const t = state.currentTournament;
+      const round = t.rounds[roundIndex];
+      const match = round.matches.find(m => m.id === matchId);
+
+      if (!match || match.complete) return;
+      if (![match.p1, match.p2].includes(winnerId)) return;
+
+      const loserId = match.p1 === winnerId ? match.p2 : match.p1;
+      if (!loserId) return;
+
+      match.winnerId = winnerId;
+      match.loserId = loserId;
+      match.complete = true;
+
+      recordMatchResult(winnerId, loserId, {
+        tournamentType: "single",
+        round: round.name,
+        stage: "single"
+      });
+
+      autoAdvanceSingleIfNeeded();
+      saveState();
+      render();
+    }
+
+    function reportDoubleWinner(roundIndex, bucket, matchId, winnerId) {
+      const t = state.currentTournament;
+      const round = t.rounds[roundIndex];
+      const list = round[bucket];
+      const match = list.find(m => m.id === matchId);
+
+      if (!match || match.complete) return;
+      if (![match.p1, match.p2].includes(winnerId)) return;
+
+      const loserId = match.p1 === winnerId ? match.p2 : match.p1;
+      if (!loserId) return;
+
+      match.winnerId = winnerId;
+      match.loserId = loserId;
+      match.complete = true;
+
+      recordMatchResult(winnerId, loserId, {
+        tournamentType: "double",
+        round: round.name,
+        stage: bucket
+      });
+
+      const allDone =
+        round.winnersMatches.every(m => m.complete) &&
+        round.losersMatches.every(m => m.complete) &&
+        round.finalMatches.every(m => m.complete);
+
+      if (allDone) {
+        advanceDoubleTournament(round);
+      }
+
+      saveState();
+      render();
+    }
+
+    function advanceDoubleTournament(round) {
+      const t = state.currentTournament;
+      if (!t || t.mode !== "double") return;
+
+      if (round.finalMatches.length) {
+        const final = round.finalMatches[0];
+        if (!t.resetFinalPending) {
+          if (final.winnerId === t.challengerId) {
+            t.resetFinalPending = true;
+            t.zeroLossPool = [t.undefeatedFinalistId];
+            t.oneLossPool = [t.challengerId];
+            buildNextDoubleRound();
+          } else {
+            t.championId = final.winnerId;
+            const champ = getPlayerById(final.winnerId);
+            if (champ) champ.stats.tournamentWins += 1;
+          }
+        } else {
+          t.championId = final.winnerId;
+          const champ = getPlayerById(final.winnerId);
+          if (champ) champ.stats.tournamentWins += 1;
+        }
+        return;
+      }
+
+      const zeroNext = [];
+      const oneNext = [];
+
+      for (const m of round.winnersMatches) {
+        if (m.winnerId) zeroNext.push(m.winnerId);
+        if (m.loserId) oneNext.push(m.loserId);
+      }
+
+      for (const m of round.losersMatches) {
+        if (m.winnerId) oneNext.push(m.winnerId);
+        if (m.loserId) t.eliminated.push(m.loserId);
+      }
+
+      t.zeroLossPool = zeroNext;
+      t.oneLossPool = oneNext;
+      buildNextDoubleRound();
+    }
+
+    function renderPlayers() {
+      const playerList = document.getElementById("playerList");
+      playerList.innerHTML = "";
+
+      if (!state.players.length) {
+        playerList.innerHTML = `<div class="muted">No players yet.</div>`;
+        return;
+      }
+
+      sortedPlayersByRanking().forEach((player, index) => {
+        const div = document.createElement("div");
+        div.className = "player-item";
+        div.innerHTML = `
+          <div>
+            <strong>${index + 1}. ${escapeHtml(player.name)}</strong>
+            <span class="pill">Score: ${getPlayerScore(player).toFixed(1)}</span>
+          </div>
+          <button class="danger" onclick="removePlayer('${player.id}')">Remove</button>
+        `;
+        playerList.appendChild(div);
+      });
+    }
+
+    function renderRankings() {
+      const rankingList = document.getElementById("rankingList");
+      rankingList.innerHTML = "";
+
+      const ranked = sortedPlayersByRanking();
+
+      if (!ranked.length) {
+        rankingList.innerHTML = `<div class="muted">No ranking data yet.</div>`;
+        return;
+      }
+
+      ranked.forEach((p, i) => {
+        const s = p.stats;
+        const winRate = s.matchesPlayed ? ((s.wins / s.matchesPlayed) * 100).toFixed(1) : "0.0";
+        const item = document.createElement("div");
+        item.className = "ranking-item";
+        item.innerHTML = `
+          <strong>#${i + 1} ${escapeHtml(p.name)}</strong>
+          <div class="small">
+            Score: ${getPlayerScore(p).toFixed(1)} |
+            W: ${s.wins} |
+            L: ${s.losses} |
+            Win Rate: ${winRate}% |
+            Tournament Wins: ${s.tournamentWins}
+          </div>
+        `;
+        rankingList.appendChild(item);
+      });
+    }
+
+    function renderStats() {
+      const statsView = document.getElementById("statsView");
+      const players = sortedPlayersByRanking();
+
+      if (!players.length) {
+        statsView.innerHTML = `<div class="muted">No stats yet.</div>`;
+        return;
+      }
+
+      let html = `
+        <table class="stats-table">
+          <thread>
+            <tr>
+              <th>Player</th>
+              <th>Wins</th>
+              <th>Losses</th>
+              <th>Matches</th>
+              <th>Win Rate</th>
+              <th>Tournament Wins</th>
+              <th>Ranking Score</th>
+            </tr>
+          </thread>
+          <tbody>
+      `;
+
+      for (const p of players) {
+        const s = p.stats;
+        const winRate = s.matchesPlayed ? ((s.wins / s.matchesPlayed) * 100).toFixed(1) + "%" : "0.0%";
+        html += `
+          <tr>
+            <td>${escapeHtml(p.name)}</td>
+            <td>${s.wins}</td>
+            <td>${s.losses}</td>
+            <td>${s.matchesPlayed}</td>
+            <td>${winRate}</td>
+            <td>${s.tournamentWins}</td>
+            <td>${getPlayerScore(p).toFixed(1)}</td>
+          </tr>
+        `;
+      }
+
+      html += `</tbody></table>`;
+      statsView.innerHTML = html;
+    }
+
+    function renderRivalries() {
+      const rivalryList = document.getElementById("rivalryList");
+      rivalryList.innerHTML = "";
+
+      const rivalries = getRivalries();
+
+      if (!rivalries.length) {
+        rivalryList.innerHTML = `<div class="muted">No rivalries yet. Rivalries appear after players face each other at least twice.</div>`;
+        return;
+      }
+
+      rivalries.slice(0, 10).forEach(r => {
+        const aName = playerDisplayName(r.a);
+        const bName = playerDisplayName(r.b);
+        const aWins = r.wins[r.a] || 0;
+        const bWins = r.wins[r.b] || 0;
+
+        const item = document.createElement("div");
+        item.className = "rivalry-item";
+        item.innerHTML = `
+          <strong>${escapeHtml(aName)} vs ${escapeHtml(bName)}</strong>
+          <div class="small">
+            Matches: ${r.total} |
+            ${escapeHtml(aName)} wins: ${aWins} |
+            ${escapeHtml(bName)} wins: ${bWins}
+          </div>
+        `;
+        rivalryList.appendChild(item);
+      });
+    }
+
+    function renderSingleTournament(t) {
+      let html = `<div class="bracket-rounds">`;
+
+      t.rounds.forEach((round, roundIndex) => {
+        html += `<div class="round"><h3>${round.name}</h3>`;
+
+        round.matches.forEach(match => {
+          html += `
+            <div class="match">
+              <div class="match-title">${match.label}</div>
+              ${renderCompetitor(match, match.p1, roundIndex, "single", match.id)}
+              ${renderCompetitor(match, match.p2, roundIndex, "single", match.id)}
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+
+      if (t.championId) {
+        html += `<div class="champion-box">Champion: ${escapeHtml(playerDisplayName(t.championId))}</div>`;
+      }
+
+      return html;
+    }
+
+    function renderDoubleTournament(t) {
+      let html = `<div class="bracket-rounds">`;
+
+      t.rounds.forEach((round, roundIndex) => {
+        html += `<div class="round"><h3>${round.name}</h3>`;
+
+        if (round.winnersMatches.length) {
+          html += `<div class="small" style="margin-bottom:8px;">Winners Side</div>`;
+          round.winnersMatches.forEach(match => {
+            html += `
+              <div class="match">
+                <div class="match-title">${match.label}</div>
+                ${renderCompetitor(match, match.p1, roundIndex, "double:winnersMatches", match.id)}
+                ${renderCompetitor(match, match.p2, roundIndex, "double:winnersMatches", match.id)}
+              </div>
+            `;
+          });
+        }
+
+        if (round.losersMatches.length) {
+          html += `<div class="small" style="margin:8px 0;">Losers Side</div>`;
+          round.losersMatches.forEach(match => {
+            html += `
+              <div class="match">
+                <div class="match-title">${match.label}</div>
+                ${renderCompetitor(match, match.p1, roundIndex, "double:losersMatches", match.id)}
+                ${renderCompetitor(match, match.p2, roundIndex, "double:losersMatches", match.id)}
+              </div>
+            `;
+          });
+        }
+
+        if (round.finalMatches.length) {
+          html += `<div class="small" style="margin:8px 0;">Final</div>`;
+          round.finalMatches.forEach(match => {
+            html += `
+              <div class="match">
+                <div class="match-title">${match.label}</div>
+                ${renderCompetitor(match, match.p1, roundIndex, "double:finalMatches", match.id)}
+                ${renderCompetitor(match, match.p2, roundIndex, "double:finalMatches", match.id)}
+              </div>
+            `;
+          });
+        }
+
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+
+      if (t.championId) {
+        html += `<div class="champion-box">Champion: ${escapeHtml(playerDisplayName(t.championId))}</div>`;
+      }
+
+      return html;
+    }
+
+    function renderCompetitor(match, playerId, roundIndex, mode, matchId) {
+      const isWinner = match.winnerId === playerId && playerId;
+      const cls = isWinner ? "competitor winner" : "competitor";
+      const name = playerId ? escapeHtml(playerDisplayName(playerId)) : "BYE";
+
+      if (!playerId) {
+        return `<div class="${cls}"><span>${name}</span><span class="small">Auto</span></div>`;
+      }
+
+      if (match.complete) {
+        return `<div class="${cls}"><span>${name}</span><span class="small">${isWinner ? "Winner" : "Lost"}</span></div>`;
+      }
+
+      const hasOpponent = (match.p1 && match.p2);
+      if (!hasOpponent) {
+        return `<div class="${cls}"><span>${name}</span><span class="small">Advances</span></div>`;
+      }
+
+      if (mode === "single") {
+        return `
+          <div class="${cls}">
+            <span>${name}</span>
+            <button onclick="reportSingleWinner(${roundIndex}, '${matchId}', '${playerId}')">Win</button>
+          </div>
+        `;
+      }
+
+      const bucket = mode.split(":")[1];
+      return `
+        <div class="${cls}">
+          <span>${name}</span>
+          <button onclick="reportDoubleWinner(${roundIndex}, '${bucket}', '${matchId}', '${playerId}')">Win</button>
+        </div>
+      `;
+    }
+
+    function renderTournament() {
+      const view = document.getElementById("tournamentView");
+      const t = state.currentTournament;
+
+      if (!t) {
+        view.innerHTML = `<div class="muted">No active tournament yet.</div>`;
+        return;
+      }
+
+      if (t.mode === "single") {
+        view.innerHTML = renderSingleTournament(t);
+      } else {
+        view.innerHTML = renderDoubleTournament(t);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function render() {
+      renderPlayers();
+      renderRankings();
+      renderStats();
+      renderRivalries();
+      renderTournament();
+    }
+
+    document.getElementById("addPlayerBtn").addEventListener("click", addPlayer);
+    document.getElementById("startTournamentBtn").addEventListener("click", startTournament);
+    document.getElementById("clearTournamentBtn").addEventListener("click", clearTournament);
+    document.getElementById("resetAllBtn").addEventListener("click", resetAll);
+
+    document.getElementById("playerName").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") addPlayer();
+    });
+
+    render();
+  </script>
+</body>
+</html>

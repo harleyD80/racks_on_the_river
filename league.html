@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>River Racks Invitational</title>
+<style>
+:root {
+    --felt: #0f5132;
+    --felt-dark: #073522;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #d8dee6;
+    --paper: #f7f8fa;
+    --panel: #ffffff;
+    --gold: #f7c948;
+    --ruby: #c2410c;
+    --blue: #1d4ed8;
+    --green: #15803d;
+    --charcoal: #20242c;
+    --shadow: 0 14px 30px rgba(17, 24, 39, .12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+.hero {
+    min-height: 320px;
+    color: white;
+    background:
+        radial-gradient(circle at 78% 30%, rgba(247, 201, 72, .95) 0 44px, #ffffff 45px 58px, transparent 59px),
+        radial-gradient(circle at 69% 54%, #1d4ed8 0 28px, #ffffff 29px 38px, transparent 39px),
+        radial-gradient(circle at 84% 61%, #c2410c 0 25px, #ffffff 26px 34px, transparent 35px),
+        linear-gradient(135deg, rgba(7, 53, 34, .96), rgba(15, 81, 50, .88)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.05) 2px, transparent 2px, transparent 34px);
+    position: relative;
+    overflow: hidden;
+    padding: 28px clamp(16px, 4vw, 48px) 34px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 82px;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,.2));
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 440px);
+    gap: 28px;
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: end;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 8px 11px;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    color: #ecfdf5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+h1 {
+    margin: 18px 0 10px;
+    max-width: 760px;
+    font-size: clamp(38px, 7vw, 88px);
+    line-height: .92;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+}
+
+.subhead {
+    margin: 0;
+    max-width: 680px;
+    color: #d7f5e5;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.55;
+}
+
+.season-card {
+    background: rgba(255,255,255,.96);
+    color: var(--ink);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 18px;
+}
+
+.season-card h2,
+.panel h2,
+.panel h3 {
+    margin: 0;
+    letter-spacing: 0;
+}
+
+.hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.hero-stat {
+    min-height: 74px;
+    border: 1px solid #e7ebf1;
+    border-radius: 8px;
+    padding: 12px;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+}
+
+.hero-stat strong {
+    display: block;
+    font-size: 28px;
+}
+
+.hero-stat span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+main {
+    max-width: 1240px;
+    margin: -18px auto 40px;
+    padding: 0 clamp(14px, 3vw, 28px);
+    position: relative;
+    z-index: 2;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    max-width: 100%;
+}
+
+.tab {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    color: var(--charcoal);
+    background: #e9edf2;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.tab.active {
+    background: linear-gradient(135deg, var(--charcoal), #111827);
+    color: white;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid #e6eaf0;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(17,24,39,.055);
+    padding: 16px;
+    min-width: 0;
+}
+
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: span 4; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+
+.toolbar,
+.form-grid,
+.score-row,
+.between {
+    display: flex;
+    gap: 10px;
+}
+
+.toolbar,
+.between {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.toolbar {
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    align-items: end;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+select,
+input {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #cfd6df;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #fff;
+    color: var(--ink);
+}
+
+.primary,
+.secondary,
+.danger {
+    min-height: 42px;
+    border-radius: 8px;
+    padding: 0 13px;
+    font-weight: 900;
+    line-height: 1.15;
+    white-space: normal;
+}
+
+.primary {
+    background: var(--green);
+    color: white;
+}
+
+.secondary {
+    background: #e8eef5;
+    color: var(--charcoal);
+}
+
+.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #eef2f7;
+    color: var(--charcoal);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+td.number,
+th.number {
+    text-align: right;
+}
+
+.rank {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #eef2f7;
+    font-weight: 900;
+}
+
+.top-four .rank {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.player-name {
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.player-meta,
+.small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.status.locked {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.metric-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.metric {
+    min-height: 88px;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+    padding: 12px;
+    background: linear-gradient(180deg, #ffffff, #f9fbfd);
+}
+
+.metric span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.metric strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 30px;
+}
+
+.schedule {
+    display: grid;
+    gap: 10px;
+}
+
+.match-card,
+.achievement,
+.rivalry,
+.bracket-match {
+    border: 1px solid #e6eaf0;
+    border-radius: 8px;
+    background: #fbfcfe;
+    padding: 12px;
+}
+
+.match-card.played {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+}
+
+.match-title,
+.rivalry-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 900;
+    min-width: 0;
+}
+
+.match-title span:first-child,
+.rivalry-title span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.scoreline {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.bracket {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+.round {
+    display: grid;
+    gap: 10px;
+}
+
+.round h3 {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.bracket-player {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid #edf0f4;
+    min-width: 0;
+}
+
+.bracket-player span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.winner {
+    border-color: #f7c948;
+    background: #fffbeb;
+    font-weight: 900;
+}
+
+.achievement {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.medal {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #603b00;
+    font-weight: 900;
+}
+
+.bar {
+    height: 9px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--gold));
+}
+
+.intel-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.intel-card {
+    border: 1px solid #e6eaf0;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    padding: 14px;
+}
+
+.intel-card strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.race-chart {
+    display: grid;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.race-row {
+    display: grid;
+    grid-template-columns: minmax(104px, 1fr) minmax(140px, 2fr) 44px;
+    align-items: center;
+    gap: 10px;
+}
+
+.race-row-name {
+    font-weight: 900;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.race-track {
+    height: 11px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+.race-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #15803d, #f7c948);
+}
+
+.payout-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.payout-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid #edf0f4;
+    padding-bottom: 8px;
+}
+
+.payout-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 22px;
+    text-align: center;
+    border: 1px dashed #cfd6df;
+    border-radius: 8px;
+}
+
+.notice {
+    min-height: 38px;
+    margin-top: 10px;
+    color: #166534;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.checkline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 900;
+    text-transform: none;
+}
+
+.checkline input {
+    width: 18px;
+    min-height: 18px;
+}
+
+.rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.rule-card {
+    border: 1px solid #e6eaf0;
+    border-radius: 8px;
+    background: #fbfcfe;
+    padding: 14px;
+}
+
+.rule-card h3 {
+    margin-bottom: 8px;
+}
+
+.rule-card ul,
+.rule-card ol {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: #374151;
+    line-height: 1.55;
+}
+
+#standings,
+#matchLog,
+#playerEditor {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#standings table,
+#matchLog table,
+#playerEditor table {
+    margin-bottom: 2px;
+}
+
+@media (max-width: 980px) {
+    .hero-grid,
+    .grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .span-3,
+    .span-4,
+    .span-5,
+    .span-6,
+    .span-7,
+    .span-8,
+    .span-12 {
+        grid-column: span 1;
+    }
+
+    .bracket {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    body {
+        min-width: 0;
+    }
+
+    .hero {
+        min-height: 0;
+        padding: 20px 14px 28px;
+        background:
+            radial-gradient(circle at 86% 24%, rgba(247, 201, 72, .95) 0 28px, #ffffff 29px 38px, transparent 39px),
+            radial-gradient(circle at 76% 50%, #1d4ed8 0 19px, #ffffff 20px 26px, transparent 27px),
+            linear-gradient(135deg, rgba(7, 53, 34, .96), rgba(15, 81, 50, .9));
+    }
+
+    h1 {
+        font-size: clamp(34px, 13vw, 54px);
+        line-height: .96;
+    }
+
+    .subhead {
+        font-size: 15px;
+    }
+
+    main {
+        margin-top: -10px;
+        padding: 0 10px 28px;
+    }
+
+    .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+    }
+
+    .tab {
+        flex: 0 0 auto;
+    }
+
+    .panel,
+    .season-card {
+        padding: 12px;
+    }
+
+    .hero-stats,
+    .metric-list,
+    .intel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-stat,
+    .metric {
+        min-height: 68px;
+    }
+
+    .hero-stat strong,
+    .metric strong {
+        font-size: 24px;
+    }
+
+    .form-grid,
+    .bracket,
+    .rule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar,
+    .between {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .primary,
+    .secondary,
+    .danger {
+        width: 100%;
+    }
+
+    table {
+        min-width: 620px;
+    }
+
+    #playerEditor table {
+        min-width: 520px;
+    }
+
+    .match-title,
+    .rivalry-title,
+    .bracket-player {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .race-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .race-row-name {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 430px) {
+    .badge {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .hero-stats {
+        gap: 8px;
+    }
+
+    .grid,
+    .schedule,
+    .round {
+        gap: 10px;
+    }
+
+    .panel h2 {
+        font-size: 20px;
+    }
+
+    th,
+    td {
+        padding: 9px 7px;
+    }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+    <div class="hero-grid">
+        <div>
+            <div class="badge">Invitation Only 9-Ball Season</div>
+            <h1>River Racks 9 Ball Club</h1>
+            <p class="subhead">Season 1 manager for a 16-player invitational: race-to-4 weekly matchups, verified scores, official points, top-8 playoffs, achievements, payouts, and top-four rivalries.</p>
+        </div>
+        <aside class="season-card">
+            <div class="between">
+                <div>
+                    <h2>Season Control</h2>
+                    <div class="small">Private field, live standings, official rules</div>
+                </div>
+                <span class="status locked">Exclusive</span>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><strong id="heroMatches">0</strong><span>Matches Scored</span></div>
+                <div class="hero-stat"><strong id="heroWeeks">0/8</strong><span>Weeks Active</span></div>
+                <div class="hero-stat"><strong id="heroLeader">-</strong><span>Current Leader</span></div>
+                <div class="hero-stat"><strong id="heroCut">Top 8</strong><span>Playoff Cut</span></div>
+            </div>
+        </aside>
+    </div>
+</header>
+
+<main>
+    <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" data-view="dashboard">Dashboard</button>
+        <button class="tab" data-view="score">Score Match</button>
+        <button class="tab" data-view="players">Players</button>
+        <button class="tab" data-view="bracket">Bracket</button>
+        <button class="tab" data-view="rules">Rules</button>
+    </nav>
+
+    <section class="view active" id="dashboard">
+        <div class="grid">
+            <section class="panel span-8">
+                <div class="toolbar">
+                    <div>
+                        <h2>Season Standings</h2>
+                        <div class="small">Win 10, loss 0, bonus points optional; tiebreaks: head-to-head, wins, rack differential, break and runs</div>
+                    </div>
+                    <button class="secondary" id="exportBtn">Export JSON</button>
+                </div>
+                <div id="standings"></div>
+            </section>
+
+            <section class="panel span-4">
+                <h2>Leaderboard</h2>
+                <div class="metric-list">
+                    <div class="metric"><span>Break & Run King</span><strong id="runoutKing">-</strong></div>
+                    <div class="metric"><span>Hot Hand</span><strong id="hotHand">-</strong></div>
+                    <div class="metric"><span>Rack Monster</span><strong id="rackMonster">-</strong></div>
+                    <div class="metric"><span>Iron Table</span><strong id="ironTable">-</strong></div>
+                </div>
+            </section>
+
+            <section class="panel span-12">
+                <div class="toolbar">
+                    <div>
+                        <h2>Season Intel</h2>
+                        <div class="small">Projected playoff race, payout split, and next high-impact table</div>
+                    </div>
+                    <div>
+                        <label for="prizePool">Entry Pool</label>
+                        <input id="prizePool" type="number" min="0" step="10" value="800">
+                    </div>
+                </div>
+                <div id="seasonIntel"></div>
+            </section>
+
+            <section class="panel span-7">
+                <div class="between">
+                    <div>
+                        <h2>Week Schedule</h2>
+                        <div class="small">Select a week to review scheduled pairings</div>
+                    </div>
+                    <select id="weekFilter" aria-label="Week filter"></select>
+                </div>
+                <div class="schedule" id="scheduleList"></div>
+            </section>
+
+            <section class="panel span-5">
+                <h2>Built-In Rivalries Top 4</h2>
+                <div class="small">Rivalries are ranked by head-to-head volume and closeness</div>
+                <div class="schedule" id="rivalries"></div>
+            </section>
+
+            <section class="panel span-12">
+                <h2>Achievements</h2>
+                <div class="schedule" id="achievements"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="view" id="score">
+        <div class="grid">
+            <section class="panel span-12">
+                <h2>Score a 9-Ball Match</h2>
+                <div class="small">Race to 4. Alternate break, call pocket, no handicaps, both players verify the final score.</div>
+                <form id="matchForm" class="form-grid">
+                    <div>
+                        <label for="week">Week</label>
+                        <select id="week" required></select>
+                    </div>
+                    <div>
+                        <label for="playerA">Player A</label>
+                        <select id="playerA" required></select>
+                    </div>
+                    <div>
+                        <label for="scoreA">A Score</label>
+                        <input id="scoreA" type="number" min="0" max="4" value="4" required>
+                    </div>
+                    <div>
+                        <label for="playerB">Player B</label>
+                        <select id="playerB" required></select>
+                    </div>
+                    <div>
+                        <label for="scoreB">B Score</label>
+                        <input id="scoreB" type="number" min="0" max="4" value="2" required>
+                    </div>
+                    <div>
+                        <label for="breakRuns">Break & Runs</label>
+                        <input id="breakRuns" type="number" min="0" max="4" value="0">
+                    </div>
+                    <div>
+                        <label for="winnerBreakRuns">Credited To</label>
+                        <select id="winnerBreakRuns"></select>
+                    </div>
+                    <div>
+                        <label for="bonusPoints">Bonus Points</label>
+                        <input id="bonusPoints" type="number" min="0" max="10" value="0">
+                    </div>
+                    <div>
+                        <label class="checkline" for="forfeit"><input id="forfeit" type="checkbox"> Forfeit 4-0</label>
+                    </div>
+                    <div>
+                        <label for="matchNotes">Match Note</label>
+                        <input id="matchNotes" type="text" maxlength="80" placeholder="Optional">
+                    </div>
+                    <div>
+                        <button class="primary" type="submit">Save Match</button>
+                    </div>
+                    <div>
+                        <button class="danger" type="button" id="resetBtn">Reset Season</button>
+                    </div>
+                </form>
+                <div class="notice" id="notice" role="status"></div>
+            </section>
+
+            <section class="panel span-12">
+                <div class="between">
+                    <h2>Match Log</h2>
+                    <button class="secondary" id="clearLastBtn">Undo Last Match</button>
+                </div>
+                <div id="matchLog"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="view" id="players">
+        <div class="grid">
+            <section class="panel span-12">
+                <div class="between">
+                    <div>
+                        <h2>Invite List</h2>
+                        <div class="small">16 locked competitors with editable display names</div>
+                    </div>
+                    <button class="secondary" id="saveNamesBtn">Save Names</button>
+                </div>
+                <div id="playerEditor"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="view" id="bracket">
+        <div class="grid">
+            <section class="panel span-12">
+                <div class="toolbar">
+                    <div>
+                        <h2>Top 8 Championship Bracket</h2>
+                        <div class="small">Auto-seeded from current standings: 1 vs 8, 4 vs 5, 2 vs 7, 3 vs 6</div>
+                    </div>
+                    <button class="secondary" id="simulateBtn">Project Winners</button>
+                </div>
+                <div class="bracket" id="bracketGrid"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="view" id="rules">
+        <div class="grid">
+            <section class="panel span-12">
+                <div class="toolbar">
+                    <div>
+                        <h2>Weekly Player Sheet</h2>
+                        <div class="small">Rules, schedule, payouts, and conduct policy from RiverRack.pdf</div>
+                    </div>
+                    <a class="secondary" href="RiverRack.pdf" target="_blank" rel="noreferrer" style="display:inline-flex;align-items:center;text-decoration:none;">Open PDF</a>
+                </div>
+                <div class="rule-grid">
+                    <article class="rule-card">
+                        <h3>Basic Format</h3>
+                        <ul>
+                            <li>16-player invitational league</li>
+                            <li>1 match per player per week</li>
+                            <li>Race to 4 wins</li>
+                            <li>No handicaps</li>
+                            <li>Alternate break and call pocket</li>
+                        </ul>
+                    </article>
+                    <article class="rule-card">
+                        <h3>Score Policy</h3>
+                        <ul>
+                            <li>Scores verified by both players</li>
+                            <li>Win = 10 points</li>
+                            <li>Loss = 0 points</li>
+                            <li>Break and run bonus = +2</li>
+                            <li>Weekly high runout or sportsmanship bonus = +5</li>
+                        </ul>
+                    </article>
+                    <article class="rule-card">
+                        <h3>Forfeits</h3>
+                        <ul>
+                            <li>10-minute grace period allowed</li>
+                            <li>Forfeit loss recorded 0-4</li>
+                            <li>Opponent receives full win credit</li>
+                            <li>2 forfeits may trigger removal or suspension</li>
+                        </ul>
+                    </article>
+                    <article class="rule-card">
+                        <h3>Tiebreak Order</h3>
+                        <ol>
+                            <li>Head-to-head result</li>
+                            <li>Total wins</li>
+                            <li>Rack differential</li>
+                            <li>Break and run count</li>
+                            <li>One-rack playoff if needed</li>
+                        </ol>
+                    </article>
+                    <article class="rule-card">
+                        <h3>Payout Structure</h3>
+                        <ul>
+                            <li>1st place: 40%</li>
+                            <li>2nd place: 25%</li>
+                            <li>3rd place: 15%</li>
+                            <li>4th place: 10%</li>
+                            <li>Remaining funds: season pool, venue, bonuses</li>
+                        </ul>
+                    </article>
+                    <article class="rule-card">
+                        <h3>Conduct</h3>
+                        <ul>
+                            <li>No cheating or score manipulation</li>
+                            <li>No disrespect toward opponents or staff</li>
+                            <li>Director ruling is final</li>
+                            <li>Penalties include warning, forfeit, suspension, or removal</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<script>
+const STORAGE_KEY = "river-racks-season-1-v2";
+const raceTo = 4;
+const payoutSplit = [
+    ["1st", .40],
+    ["2nd", .25],
+    ["3rd", .15],
+    ["4th", .10]
+];
+
+const defaultPlayers = [
+    ["A", "Ace Alvarez", "Elite Breaker"],
+    ["B", "Brooke Banks", "Steady Control"],
+    ["C", "Cal Carter", "Finisher"],
+    ["D", "Drew Diaz", "Tactical Player"],
+    ["E", "Eli Evans", "High Runout"],
+    ["F", "Finn Foster", "Consistent Grinder"],
+    ["G", "Gia Grant", "Upset Specialist"],
+    ["H", "Hayes Holt", "Balanced Player"],
+    ["I", "Ivy Irons", "Safety Specialist"],
+    ["J", "Jules James", "Pattern Reader"],
+    ["K", "Kai Knight", "Power Break"],
+    ["L", "Lane Lewis", "Long Banker"],
+    ["M", "Mara Mills", "Clutch Closer"],
+    ["N", "Nico Nash", "Kick Artist"],
+    ["O", "Owen Ortiz", "Tempo Setter"],
+    ["P", "Parker Price", "Pressure Player"]
+].map(([id, name, style]) => ({ id, name, style }));
+
+const weeklyPairings = [
+    [["A","P"],["B","O"],["C","N"],["D","M"],["E","L"],["F","K"],["G","J"],["H","I"]],
+    [["A","O"],["P","N"],["B","M"],["C","L"],["D","K"],["E","J"],["F","I"],["G","H"]],
+    [["A","N"],["O","M"],["P","L"],["B","K"],["C","J"],["D","I"],["E","H"],["F","G"]],
+    [["A","M"],["N","L"],["O","K"],["P","J"],["B","I"],["C","H"],["D","G"],["E","F"]],
+    [["A","L"],["M","K"],["N","J"],["O","I"],["P","H"],["B","G"],["C","F"],["D","E"]],
+    [["A","K"],["L","J"],["M","I"],["N","H"],["O","G"],["P","F"],["B","E"],["C","D"]],
+    [["A","J"],["K","I"],["L","H"],["M","G"],["N","F"],["O","E"],["P","D"],["B","C"]],
+    [["A","I"],["J","H"],["K","G"],["L","F"],["M","E"],["N","D"],["O","C"],["P","B"]]
+];
+
+let state = loadState();
+
+function loadState() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            return {
+                players: parsed.players && parsed.players.length === 16 ? parsed.players : defaultPlayers,
+                matches: Array.isArray(parsed.matches) ? parsed.matches : [],
+                prizePool: Number.isFinite(Number(parsed.prizePool)) ? Number(parsed.prizePool) : 800
+            };
+        } catch (error) {
+            return { players: defaultPlayers, matches: [], prizePool: 800 };
+        }
+    }
+    return { players: defaultPlayers, matches: seedMatches(), prizePool: 800 };
+}
+
+function seedMatches() {
+    return [
+        matchRecord(1, "A", 4, "P", 1, 1, "A", 2, false, "Opening statement"),
+        matchRecord(1, "B", 4, "O", 3, 0, "B", 0, false, "Control battle"),
+        matchRecord(1, "C", 4, "N", 3, 1, "C", 0, false, "Hill-hill finish"),
+        matchRecord(1, "D", 4, "M", 2, 0, "D", 0, false, "Clean closing racks"),
+        matchRecord(2, "A", 4, "O", 3, 0, "A", 5, false, "Late comeback"),
+        matchRecord(2, "P", 1, "N", 4, 1, "N", 0, false, "Break speed showed"),
+        matchRecord(2, "B", 4, "M", 0, 0, "B", 0, true, "Forfeit win"),
+        matchRecord(3, "G", 4, "H", 2, 1, "G", 0, false, "Upset watch")
+    ];
+}
+
+function matchRecord(week, playerA, scoreA, playerB, scoreB, breakRuns, creditedTo, bonusPoints, forfeit, note) {
+    return {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        week,
+        playerA,
+        scoreA,
+        playerB,
+        scoreB,
+        breakRuns,
+        creditedTo,
+        bonusPoints,
+        forfeit,
+        note,
+        createdAt: new Date().toISOString()
+    };
+}
+
+function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function playerById(id) {
+    return state.players.find(player => player.id === id);
+}
+
+function displayName(id) {
+    const player = playerById(id);
+    return player ? player.name : id;
+}
+
+function computeStats() {
+    const stats = Object.fromEntries(state.players.map(player => [player.id, {
+        ...player,
+        wins: 0,
+        losses: 0,
+        points: 0,
+        racksWon: 0,
+        racksLost: 0,
+        breakRuns: 0,
+        bonusPoints: 0,
+        forfeits: 0,
+        streak: 0,
+        bestStreak: 0,
+        matches: 0
+    }]));
+
+    state.matches.forEach(match => {
+        const a = stats[match.playerA];
+        const b = stats[match.playerB];
+        if (!a || !b) return;
+
+        const aWon = match.scoreA > match.scoreB;
+        const winner = aWon ? a : b;
+        const loser = aWon ? b : a;
+        const loserScore = aWon ? match.scoreB : match.scoreA;
+
+        a.matches += 1;
+        b.matches += 1;
+        a.racksWon += match.scoreA;
+        a.racksLost += match.scoreB;
+        b.racksWon += match.scoreB;
+        b.racksLost += match.scoreA;
+        winner.wins += 1;
+        loser.losses += 1;
+        winner.points += 10;
+        if (match.forfeit) loser.forfeits += 1;
+        if (match.creditedTo && stats[match.creditedTo]) {
+            const runoutBonus = Number(match.breakRuns || 0) * 2;
+            const extraBonus = Number(match.bonusPoints || 0);
+            stats[match.creditedTo].breakRuns += Number(match.breakRuns || 0);
+            stats[match.creditedTo].bonusPoints += runoutBonus + extraBonus;
+            stats[match.creditedTo].points += runoutBonus + extraBonus;
+        }
+    });
+
+    state.players.forEach(player => {
+        let streak = 0;
+        let bestStreak = 0;
+        state.matches
+            .filter(match => match.playerA === player.id || match.playerB === player.id)
+            .forEach(match => {
+                const won = (match.playerA === player.id && match.scoreA > match.scoreB) || (match.playerB === player.id && match.scoreB > match.scoreA);
+                streak = won ? streak + 1 : 0;
+                bestStreak = Math.max(bestStreak, streak);
+            });
+        stats[player.id].streak = streak;
+        stats[player.id].bestStreak = bestStreak;
+    });
+
+    return Object.values(stats).sort(sortStandings);
+}
+
+function sortStandings(a, b) {
+    const headToHead = headToHeadWins(b.id, a.id) - headToHeadWins(a.id, b.id);
+    return b.points - a.points ||
+        headToHead ||
+        b.wins - a.wins ||
+        (b.racksWon - b.racksLost) - (a.racksWon - a.racksLost) ||
+        b.breakRuns - a.breakRuns ||
+        a.name.localeCompare(b.name);
+}
+
+function headToHeadWins(playerId, opponentId) {
+    return state.matches.filter(match => {
+        if (!samePair(match, playerId, opponentId)) return false;
+        return (match.playerA === playerId && match.scoreA > match.scoreB) ||
+            (match.playerB === playerId && match.scoreB > match.scoreA);
+    }).length;
+}
+
+function render() {
+    populateSelectors();
+    renderHero();
+    renderStandings();
+    renderLeaderboard();
+    renderSeasonIntel();
+    renderSchedule();
+    renderRivalries();
+    renderAchievements();
+    renderMatchLog();
+    renderPlayerEditor();
+    renderBracket(false);
+}
+
+function populateSelectors() {
+    const weekOptions = weeklyPairings.map((_, index) => `<option value="${index + 1}">Week ${index + 1}</option>`).join("");
+    document.getElementById("week").innerHTML = weekOptions;
+    document.getElementById("weekFilter").innerHTML = weekOptions;
+
+    const playerOptions = state.players.map(player => `<option value="${player.id}">${player.name}</option>`).join("");
+    ["playerA", "playerB", "winnerBreakRuns"].forEach(id => {
+        document.getElementById(id).innerHTML = playerOptions;
+    });
+    document.getElementById("playerB").selectedIndex = 1;
+    document.getElementById("prizePool").value = state.prizePool;
+}
+
+function renderHero() {
+    const standings = computeStats();
+    const weeksPlayed = new Set(state.matches.map(match => match.week)).size;
+    document.getElementById("heroMatches").textContent = state.matches.length;
+    document.getElementById("heroWeeks").textContent = `${weeksPlayed}/8`;
+    document.getElementById("heroLeader").textContent = standings[0] ? standings[0].name.split(" ")[0] : "-";
+}
+
+function renderStandings() {
+    const standings = computeStats();
+    document.getElementById("standings").innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th><th>Player</th><th class="number">W</th><th class="number">L</th>
+                    <th class="number">Pts</th><th class="number">Rack +/-</th><th class="number">B&R</th><th class="number">F</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${standings.map((player, index) => `
+                    <tr class="${index < 4 ? "top-four" : ""}">
+                        <td><span class="rank">${index + 1}</span></td>
+                        <td><div class="player-name">${player.name}</div><div class="player-meta">${player.style}</div></td>
+                        <td class="number">${player.wins}</td>
+                        <td class="number">${player.losses}</td>
+                        <td class="number">${player.points}</td>
+                        <td class="number">${player.racksWon - player.racksLost}</td>
+                        <td class="number">${player.breakRuns}</td>
+                        <td class="number">${player.forfeits}</td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>`;
+}
+
+function renderLeaderboard() {
+    const standings = computeStats();
+    const byBreakRuns = [...standings].sort((a, b) => b.breakRuns - a.breakRuns);
+    const byStreak = [...standings].sort((a, b) => b.streak - a.streak);
+    const byRacks = [...standings].sort((a, b) => b.racksWon - a.racksWon);
+    const byMatches = [...standings].sort((a, b) => b.matches - a.matches);
+    document.getElementById("runoutKing").textContent = byBreakRuns[0].breakRuns ? byBreakRuns[0].name.split(" ")[0] : "-";
+    document.getElementById("hotHand").textContent = byStreak[0].streak ? `${byStreak[0].name.split(" ")[0]} (${byStreak[0].streak})` : "-";
+    document.getElementById("rackMonster").textContent = byRacks[0].racksWon ? `${byRacks[0].name.split(" ")[0]} (${byRacks[0].racksWon})` : "-";
+    document.getElementById("ironTable").textContent = byMatches[0].matches ? `${byMatches[0].name.split(" ")[0]} (${byMatches[0].matches})` : "-";
+}
+
+function renderSeasonIntel() {
+    const standings = computeStats();
+    const projected = projectSeason(standings);
+    const topProjected = projected.slice(0, 8);
+    const cutLine = topProjected[7];
+    const bubble = projected[8];
+    const marquee = findMarqueeMatch(standings);
+    const pool = Number(state.prizePool || 0);
+    const maxPoints = Math.max(...topProjected.map(player => player.projectedPoints), 1);
+
+    document.getElementById("seasonIntel").innerHTML = `
+        <div class="intel-grid">
+            <article class="intel-card">
+                <span class="small">Projected Cut Line</span>
+                <strong>${cutLine ? `${cutLine.name} at ${cutLine.projectedPoints} pts` : "Need more data"}</strong>
+                <div class="small">${bubble ? `${bubble.name} is first out at ${bubble.projectedPoints} pts` : "Top 8 projection fills as matches are scored."}</div>
+                <div class="race-chart">
+                    ${topProjected.map((player, index) => `
+                        <div class="race-row">
+                            <div class="race-row-name">${index + 1}. ${player.name}</div>
+                            <div class="race-track"><span style="width:${Math.max(8, Math.round((player.projectedPoints / maxPoints) * 100))}%"></span></div>
+                            <div class="number">${player.projectedPoints}</div>
+                        </div>
+                    `).join("")}
+                </div>
+            </article>
+            <article class="intel-card">
+                <span class="small">Match To Feature</span>
+                <strong>${marquee ? `${displayName(marquee[0])} vs ${displayName(marquee[1])}` : "Schedule complete"}</strong>
+                <div class="small">${marquee ? `Week ${marquee[2]} has the highest current playoff pressure.` : "No unplayed matches remain."}</div>
+                <div class="payout-list">
+                    ${payoutSplit.map(([place, percent]) => `
+                        <div class="payout-row"><span>${place} place</span><strong>$${Math.round(pool * percent).toLocaleString()}</strong></div>
+                    `).join("")}
+                    <div class="payout-row"><span>Season pool / venue / bonuses</span><strong>$${Math.round(pool * .10).toLocaleString()}</strong></div>
+                </div>
+            </article>
+        </div>`;
+}
+
+function projectSeason(standings) {
+    const projected = standings.map(player => ({ ...player, projectedPoints: player.points }));
+    const byId = Object.fromEntries(projected.map(player => [player.id, player]));
+
+    weeklyPairings.forEach((week, weekIndex) => {
+        week.forEach(([aId, bId]) => {
+            const alreadyPlayed = state.matches.some(match => match.week === weekIndex + 1 && samePair(match, aId, bId));
+            if (alreadyPlayed || !byId[aId] || !byId[bId]) return;
+            const predicted = predictWinner([byId[aId], byId[bId]]);
+            if (predicted) byId[predicted.id].projectedPoints += 10;
+        });
+    });
+
+    return projected.sort((a, b) => b.projectedPoints - a.projectedPoints || sortStandings(a, b));
+}
+
+function findMarqueeMatch(standings) {
+    const ranks = Object.fromEntries(standings.map((player, index) => [player.id, index + 1]));
+    let best = null;
+    let bestScore = -Infinity;
+
+    weeklyPairings.forEach((week, weekIndex) => {
+        week.forEach(([aId, bId]) => {
+            const alreadyPlayed = state.matches.some(match => match.week === weekIndex + 1 && samePair(match, aId, bId));
+            if (alreadyPlayed) return;
+            const rankA = ranks[aId] || 16;
+            const rankB = ranks[bId] || 16;
+            const playoffPressure = 36 - Math.abs(8.5 - rankA) - Math.abs(8.5 - rankB);
+            const rivalryBonus = headToHeadWins(aId, bId) + headToHeadWins(bId, aId);
+            const score = playoffPressure + rivalryBonus * 5 - Math.abs(rankA - rankB);
+            if (score > bestScore) {
+                bestScore = score;
+                best = [aId, bId, weekIndex + 1];
+            }
+        });
+    });
+
+    return best;
+}
+
+function renderSchedule() {
+    const week = Number(document.getElementById("weekFilter").value || 1);
+    const matches = weeklyPairings[week - 1].map(pair => {
+        return state.matches.find(match => match.week === week && samePair(match, pair[0], pair[1])) || { week, playerA: pair[0], playerB: pair[1] };
+    });
+
+    document.getElementById("scheduleList").innerHTML = matches.map(match => {
+        const played = Number.isFinite(match.scoreA) && Number.isFinite(match.scoreB);
+        const winner = played ? (match.scoreA > match.scoreB ? match.playerA : match.playerB) : null;
+        return `
+            <article class="match-card ${played ? "played" : ""}">
+                <div class="match-title">
+                    <span>${displayName(match.playerA)} vs ${displayName(match.playerB)}</span>
+                    <span class="status ${played ? "" : "locked"}">${played ? "Scored" : "Scheduled"}</span>
+                </div>
+                <div class="scoreline">${played ? `${match.scoreA}-${match.scoreB}, winner ${displayName(winner)}${match.forfeit ? " - forfeit" : ""}${match.note ? ` - ${escapeHtml(match.note)}` : ""}` : "Awaiting result"}</div>
+            </article>`;
+    }).join("");
+}
+
+function samePair(match, a, b) {
+    return (match.playerA === a && match.playerB === b) || (match.playerA === b && match.playerB === a);
+}
+
+function renderRivalries() {
+    const pairMap = new Map();
+    state.matches.forEach(match => {
+        const ids = [match.playerA, match.playerB].sort();
+        const key = ids.join("-");
+        const item = pairMap.get(key) || { ids, matches: 0, rackGap: 0, close: 0 };
+        item.matches += 1;
+        item.rackGap += Math.abs(match.scoreA - match.scoreB);
+        if (Math.abs(match.scoreA - match.scoreB) <= 2) item.close += 1;
+        pairMap.set(key, item);
+    });
+
+    const rivalries = [...pairMap.values()]
+        .map(item => ({ ...item, heat: item.matches * 8 + item.close * 5 - item.rackGap }))
+        .sort((a, b) => b.heat - a.heat)
+        .slice(0, 4);
+
+    document.getElementById("rivalries").innerHTML = rivalries.length ? rivalries.map((item, index) => `
+        <article class="rivalry">
+            <div class="rivalry-title"><span>${index + 1}. ${displayName(item.ids[0])} / ${displayName(item.ids[1])}</span><span>${item.heat}</span></div>
+            <div class="small">${item.matches} match${item.matches === 1 ? "" : "es"}, ${item.close} close finish${item.close === 1 ? "" : "es"}</div>
+            <div class="bar"><span style="width:${Math.min(100, Math.max(8, item.heat * 6))}%"></span></div>
+        </article>
+    `).join("") : `<div class="empty">Score matches to build rivalry heat.</div>`;
+}
+
+function renderAchievements() {
+    const standings = computeStats();
+    const achievements = [];
+    standings.forEach(player => {
+        if (player.wins >= 3) achievements.push([player.name, "Table Boss", "Reached 3 season wins"]);
+        if (player.breakRuns >= 3) achievements.push([player.name, "Runout Artist", "Recorded 3 break and runs"]);
+        if (player.bestStreak >= 3) achievements.push([player.name, "On The Snap", "Won 3 straight matches"]);
+        if (player.racksWon - player.racksLost >= 12) achievements.push([player.name, "Rack Differential", "Built a +12 rack margin"]);
+    });
+
+    document.getElementById("achievements").innerHTML = achievements.length ? achievements.slice(0, 12).map(([name, title, text]) => `
+        <article class="achievement">
+            <div class="medal">${title.charAt(0)}</div>
+            <div><div class="player-name">${title}: ${name}</div><div class="small">${text}</div></div>
+        </article>
+    `).join("") : `<div class="empty">Achievements unlock as the season develops.</div>`;
+}
+
+function renderMatchLog() {
+    const log = [...state.matches].reverse();
+    document.getElementById("matchLog").innerHTML = log.length ? `
+        <table>
+            <thead><tr><th>Week</th><th>Match</th><th class="number">Score</th><th>Winner</th><th>Bonus</th><th>Note</th></tr></thead>
+            <tbody>
+                ${log.map(match => {
+                    const winner = match.scoreA > match.scoreB ? match.playerA : match.playerB;
+                    return `<tr>
+                        <td>Week ${match.week}</td>
+                        <td>${displayName(match.playerA)} vs ${displayName(match.playerB)}</td>
+                        <td class="number">${match.scoreA}-${match.scoreB}</td>
+                        <td>${displayName(winner)}</td>
+                        <td>${Number(match.breakRuns || 0) * 2 + Number(match.bonusPoints || 0)}${match.forfeit ? " / F" : ""}</td>
+                        <td>${escapeHtml(match.note || "")}</td>
+                    </tr>`;
+                }).join("")}
+            </tbody>
+        </table>` : `<div class="empty">No matches scored yet.</div>`;
+}
+
+function renderPlayerEditor() {
+    document.getElementById("playerEditor").innerHTML = `
+        <table>
+            <thead><tr><th>Invite</th><th>Name</th><th>Player Style</th></tr></thead>
+            <tbody>
+                ${state.players.map(player => `
+                    <tr>
+                        <td><span class="rank">${player.id}</span></td>
+                        <td><input data-player="${player.id}" data-field="name" value="${escapeAttr(player.name)}"></td>
+                        <td><input data-player="${player.id}" data-field="style" value="${escapeAttr(player.style)}"></td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>`;
+}
+
+function renderBracket(project) {
+    const top = computeStats().slice(0, 8);
+    const quarterfinals = [
+        [top[0], top[7]].filter(Boolean),
+        [top[3], top[4]].filter(Boolean),
+        [top[1], top[6]].filter(Boolean),
+        [top[2], top[5]].filter(Boolean)
+    ];
+    const quarterWinners = quarterfinals.map(match => project ? predictWinner(match) : match[0]).filter(Boolean);
+    const semifinals = [
+        [quarterWinners[0], quarterWinners[1]].filter(Boolean),
+        [quarterWinners[2], quarterWinners[3]].filter(Boolean)
+    ];
+    const semiWinners = semifinals.map(match => project ? predictWinner(match) : match[0]).filter(Boolean);
+    const champion = project ? predictWinner(semiWinners) : null;
+
+    document.getElementById("bracketGrid").innerHTML = `
+        <div class="round">
+            <h3>Quarterfinals</h3>
+            ${bracketMatch("1 vs 8", quarterfinals[0], quarterWinners[0])}
+            ${bracketMatch("4 vs 5", quarterfinals[1], quarterWinners[1])}
+            ${bracketMatch("2 vs 7", quarterfinals[2], quarterWinners[2])}
+            ${bracketMatch("3 vs 6", quarterfinals[3], quarterWinners[3])}
+        </div>
+        <div class="round">
+            <h3>Semifinals</h3>
+            ${bracketMatch("QF 1 winner vs QF 2 winner", semifinals[0], semiWinners[0])}
+            ${bracketMatch("QF 3 winner vs QF 4 winner", semifinals[1], semiWinners[1])}
+        </div>
+        <div class="round">
+            <h3>Final</h3>
+            ${bracketMatch("Championship", semiWinners, champion)}
+        </div>
+        <div class="round">
+            <h3>Champion</h3>
+            <div class="bracket-match">
+                <div class="match-title">${champion ? champion.name : "Awaiting final"}</div>
+                <div class="small">${champion ? `${champion.points} points, ${champion.wins}-${champion.losses} season record` : "Use Project Winners for a standings-based prediction."}</div>
+            </div>
+        </div>`;
+}
+
+function bracketMatch(title, players, winner) {
+    return `
+        <div class="bracket-match">
+            <div class="small">${title}</div>
+            ${players.length ? players.map(player => `
+                <div class="bracket-player ${winner && winner.id === player.id ? "winner" : ""}">
+                    <span>${player.name}</span><span>${player.points} pts</span>
+                </div>
+            `).join("") : `<div class="empty">Need standings data</div>`}
+        </div>`;
+}
+
+function predictWinner(players) {
+    return players.filter(Boolean).sort(sortStandings)[0] || null;
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+}
+
+function escapeAttr(value) {
+    return escapeHtml(value).replace(/`/g, "&#096;");
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(item => item.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.view).classList.add("active");
+    });
+});
+
+document.getElementById("matchForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const week = Number(document.getElementById("week").value);
+    const playerA = document.getElementById("playerA").value;
+    const playerB = document.getElementById("playerB").value;
+    const scoreA = Number(document.getElementById("scoreA").value);
+    const scoreB = Number(document.getElementById("scoreB").value);
+    const breakRuns = Number(document.getElementById("breakRuns").value || 0);
+    const creditedTo = document.getElementById("winnerBreakRuns").value;
+    const bonusPoints = Number(document.getElementById("bonusPoints").value || 0);
+    const forfeit = document.getElementById("forfeit").checked;
+    const note = document.getElementById("matchNotes").value.trim();
+
+    if (playerA === playerB) return showNotice("Players must be different.", true);
+    if (scoreA === scoreB) return showNotice("9-ball matches cannot end in a tie.", true);
+    if (Math.max(scoreA, scoreB) !== raceTo) return showNotice(`Winner must reach ${raceTo}.`, true);
+    if (forfeit && Math.min(scoreA, scoreB) !== 0) return showNotice("Forfeit scores must be recorded 4-0.", true);
+    if (scoreA < 0 || scoreB < 0 || breakRuns < 0 || bonusPoints < 0) return showNotice("Scores and bonuses cannot be negative.", true);
+
+    const existingIndex = state.matches.findIndex(match => match.week === week && samePair(match, playerA, playerB));
+    const record = matchRecord(week, playerA, scoreA, playerB, scoreB, breakRuns, creditedTo, bonusPoints, forfeit, note);
+    if (existingIndex >= 0) state.matches.splice(existingIndex, 1, record);
+    else state.matches.push(record);
+    saveState();
+    render();
+    showNotice("Match saved.");
+});
+
+document.getElementById("weekFilter").addEventListener("change", renderSchedule);
+document.getElementById("simulateBtn").addEventListener("click", () => renderBracket(true));
+document.getElementById("prizePool").addEventListener("input", event => {
+    state.prizePool = Number(event.target.value || 0);
+    saveState();
+    renderSeasonIntel();
+});
+document.getElementById("clearLastBtn").addEventListener("click", () => {
+    state.matches.pop();
+    saveState();
+    render();
+    showNotice("Last match removed.");
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Reset all season match results?")) return;
+    state.matches = [];
+    saveState();
+    render();
+    showNotice("Season reset.");
+});
+
+document.getElementById("saveNamesBtn").addEventListener("click", () => {
+    document.querySelectorAll("#playerEditor input").forEach(input => {
+        const player = playerById(input.dataset.player);
+        if (player) player[input.dataset.field] = input.value.trim() || player[input.dataset.field];
+    });
+    saveState();
+    render();
+    showNotice("Invite list saved.");
+});
+
+document.getElementById("exportBtn").addEventListener("click", async () => {
+    const data = JSON.stringify(state, null, 2);
+    try {
+        await navigator.clipboard.writeText(data);
+        showNotice("Season JSON copied to clipboard.");
+    } catch (error) {
+        showNotice(data);
+    }
+});
+
+function showNotice(message, isError) {
+    const notice = document.getElementById("notice");
+    notice.textContent = message;
+    notice.style.color = isError ? "#991b1b" : "#166534";
+}
+
+render();
+</script>
+</body>
+</html>
